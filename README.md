@@ -2,6 +2,10 @@
 
 **Gabriel Magalhães Nunes Guimarães** · [ORCID 0000-0001-6289-2233](https://orcid.org/0000-0001-6289-2233) · Research note v1.0.0 · 28 December 2026
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25728463.svg)](https://doi.org/10.5281/zenodo.25728463)
+
+This version (v1.0.0) is archived on Zenodo. Version DOI: [10.5281/zenodo.25728463](https://doi.org/10.5281/zenodo.25728463). Concept DOI (all versions): [10.5281/zenodo.25728462](https://doi.org/10.5281/zenodo.25728462). Zenodo record: https://zenodo.org/records/25728463
+
 Repository: [https://github.com/gabrielguimaraessani/phase-rank](https://github.com/gabrielguimaraessani/phase-rank) · License: [CC BY 4.0](LICENSE)
 
 Research note and reproducible experiment, 28 December 2026. Read [phase-rank.pdf](phase-rank.pdf) first. The new evidence supports two different conclusions. The ordered-difference law supplies a tractable coordinate system for one-factor deletion. For joint neural compression, an unrestricted quartic performs about as well as the family derived from that law.
