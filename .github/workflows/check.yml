@@ -25,7 +25,7 @@ jobs:
       - name: Install fonts and compiler
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fonts-open-sans fonts-dejavu-core g++
+          sudo apt-get install -y --no-install-recommends fonts-open-sans fonts-dejavu-core g++ poppler-utils
       - name: Install pinned dependencies
         run: python -m pip install -r requirements.txt
       - name: Run the verification checks
