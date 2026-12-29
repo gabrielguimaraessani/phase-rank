@@ -22,6 +22,8 @@ License — CC BY 4.0
 
 Repository — https://github.com/gabrielguimaraessani/phase-rank
 
+Zenodo record v1.1.0 — https://zenodo.org/records/25763831
+Version DOI (v1.1.0) — https://doi.org/10.5281/zenodo.25763831
 Previous version v1.0.0 — https://doi.org/10.5281/zenodo.25728463
 Concept DOI (all versions) — https://doi.org/10.5281/zenodo.25728462
 Related work — https://doi.org/10.5281/zenodo.25727470

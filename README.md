@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25728462.svg)](https://doi.org/10.5281/zenodo.25728462)
 
-Concept DOI (all versions): [10.5281/zenodo.25728462](https://doi.org/10.5281/zenodo.25728462). Previous version v1.0.0: [10.5281/zenodo.25728463](https://doi.org/10.5281/zenodo.25728463) ([Zenodo record](https://zenodo.org/records/25728463)). The version DOI for v1.1.0 is pending. See [CHANGELOG.md](CHANGELOG.md) for version history.
+This version (v1.1.0) is archived on Zenodo. Version DOI (v1.1.0): [10.5281/zenodo.25763831](https://doi.org/10.5281/zenodo.25763831) ([Zenodo record](https://zenodo.org/records/25763831)). Concept DOI (all versions): [10.5281/zenodo.25728462](https://doi.org/10.5281/zenodo.25728462). Previous version v1.0.0: [10.5281/zenodo.25728463](https://doi.org/10.5281/zenodo.25728463) ([Zenodo record](https://zenodo.org/records/25728463)). See [CHANGELOG.md](CHANGELOG.md) for version history.
 
 Repository: [https://github.com/gabrielguimaraessani/phase-rank](https://github.com/gabrielguimaraessani/phase-rank) · License: [CC BY 4.0](LICENSE)
 
@@ -92,7 +92,7 @@ These are precedents, not evidence of priority for the present derivations. No p
 
 ## Version history and citation
 
-- **v1.1.0** (29 December 2026): adds the shared-input restricted-domain certificates. The version DOI is pending.
+- **v1.1.0** (29 December 2026): adds the shared-input restricted-domain certificates. Version DOI: [10.5281/zenodo.25763831](https://doi.org/10.5281/zenodo.25763831). [Zenodo record v1.1.0](https://zenodo.org/records/25763831). [GitHub release v1.1.0](https://github.com/gabrielguimaraessani/phase-rank/releases/tag/v1.1.0).
 - **v1.0.0** (28 December 2026): initial release, DOI [10.5281/zenodo.25728463](https://doi.org/10.5281/zenodo.25728463). [GitHub release v1.0.0](https://github.com/gabrielguimaraessani/phase-rank/releases/tag/v1.0.0).
 - **All versions:** concept DOI [10.5281/zenodo.25728462](https://doi.org/10.5281/zenodo.25728462).
 

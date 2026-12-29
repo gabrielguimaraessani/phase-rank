@@ -10,11 +10,17 @@ authors:
     orcid: "https://orcid.org/0000-0001-6289-2233"
 license: CC-BY-4.0
 repository-code: "https://github.com/gabrielguimaraessani/phase-rank"
-doi: "10.5281/zenodo.25728462"
+doi: "10.5281/zenodo.25763831"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25763831"
+    description: "Version DOI for release v1.1.0 on Zenodo"
+  - type: url
+    value: "https://zenodo.org/records/25763831"
+    description: "Zenodo record for release v1.1.0"
+  - type: doi
     value: "10.5281/zenodo.25728463"
-    description: "Previous version DOI for release v1.0.0 on Zenodo (preserved); the version DOI for v1.1.0 is pending"
+    description: "Previous version DOI for release v1.0.0 on Zenodo (preserved)"
   - type: doi
     value: "10.5281/zenodo.25728462"
     description: "Concept DOI representing all versions on Zenodo"
@@ -40,9 +46,9 @@ preferred-citation:
   title: "Ordered differences and neural compression"
   year: 2026
   version: "1.1.0"
-  notes: "Research note with reproducible experiment. Concept DOI (all versions): 10.5281/zenodo.25728462. Previous version v1.0.0 DOI: 10.5281/zenodo.25728463."
-  url: "https://doi.org/10.5281/zenodo.25728462"
-  doi: "10.5281/zenodo.25728462"
+  notes: "Research note with reproducible experiment. Zenodo record: https://zenodo.org/records/25763831. Concept DOI (all versions): 10.5281/zenodo.25728462. Previous version v1.0.0 DOI: 10.5281/zenodo.25728463."
+  url: "https://doi.org/10.5281/zenodo.25763831"
+  doi: "10.5281/zenodo.25763831"
 references:
   - type: unpublished
     authors:
