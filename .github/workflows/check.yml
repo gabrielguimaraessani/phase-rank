@@ -41,6 +41,4 @@ jobs:
           pdfinfo phase-rank.pdf | grep -F 'Title:           Ordered differences and neural compression'
           pdfinfo phase-rank.pdf | grep -F 'Author:          Gabriel Magalhães Nunes Guimarães'
       - name: Confirm the checks left tracked files unchanged
-        run: |
-          git diff --exit-code
-          test -z "$(git status --porcelain)"
+        run: python -B .github/check_changes.py
