@@ -8,17 +8,19 @@
       "orcid": "0000-0001-6289-2233"
     }
   ],
-  "description": "<p>A change of variable from ordered rational difference chains turns a rational activation with denominator (1+t^2)^4 into a finite Fourier series. This leads to an exact formula for deleting one repeated quadratic factor. With an adjustable output bias, the formula becomes a two-coordinate score that also measures worst-case effects at the block output.</p><p>On a panel of 1,472 rational responses from 20 frozen classifiers on scikit-learn Digits, 520 profiles pass the absolute error threshold 0.02 with a fixed bias, and 590 pass when a constant is allowed. With fixed linear maps and independently varying real inputs, the exact block optimum under a 0.02 budget per output coordinate totals 112 conversions across the 20 networks. In an empirical distillation, a rank-16 input map with one shared quartic response cuts parameter storage by 50.58%, and no predicted class changed on 360 test images across the 20 models. An unrestricted quartic achieved similar or slightly lower average errors than the family derived from the ordered-difference law. The low-rank results carry no uniform error guarantee.</p><p>The archive includes the English research note, proofs, interval certificates, verification code, data, trained models and CPU timing records. The 20 frozen input arrays and the split are the same as those of the companion study Input Rank and Activation Degree in Rational Network Compression; their original training history is unavailable.</p>",
+  "description": "<p>A change of variable from ordered rational difference chains turns a rational activation with denominator (1+t^2)^4 into a finite Fourier series. This leads to an exact formula for deleting one repeated quadratic factor. With an adjustable output bias, the formula becomes a two-coordinate score that also measures worst-case effects at the block output.</p><p>On a panel of 1,472 rational responses from 20 frozen classifiers on scikit-learn Digits, 520 profiles pass the absolute error threshold 0.02 with a fixed bias, and 590 pass when a constant is allowed. With fixed linear maps and independently varying real inputs, the exact block optimum under a 0.02 budget per output coordinate totals 112 conversions across the 20 networks. In an empirical distillation, a rank-16 input map with one shared quartic response cuts parameter storage by 50.58%, and no predicted class changed on 360 test images across the 20 models. An unrestricted quartic achieved similar or slightly lower average errors than the family derived from the ordered-difference law. The low-rank results carry no uniform error guarantee.</p><p>Version 1.1.0 adds certificates for shared inputs on a restricted domain. With the original dense maps fixed, all units share one displacement within the closed Euclidean ball of radius 1/16 around each of 1,797 normalized Digits images, without clipping. At a budget of 0.10 per logit, the original independent-coordinate optimum is 412 reductions across 20 models; the separated-interval search certifies 452 reductions and the shared-input search certifies 555. The two restricted counts are feasible counts, not proven optima. For the same selected residuals, separation makes the budget impossible in 17 of 20 models, even after optimizing the constant shift.</p><p>The archive includes the English research note, proofs, interval certificates, verification code, data, trained models and CPU timing records. The 20 frozen input arrays and the split are the same as those of the companion study Input Rank and Activation Degree in Rational Network Compression; their original training history is unavailable.</p>",
   "keywords": [
     "rational activations",
     "model compression",
     "low-rank approximation",
     "ordered difference chains",
     "identifiability",
-    "approximation error certificates"
+    "approximation error certificates",
+    "shared inputs",
+    "restricted domains"
   ],
-  "version": "1.0.0",
-  "publication_date": "2026-12-28",
+  "version": "1.1.0",
+  "publication_date": "2026-12-29",
   "language": "eng",
   "license": "cc-by-4.0",
   "access_right": "open",
@@ -29,10 +31,10 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://github.com/gabrielguimaraessani/phase-rank/tree/v1.0.0",
+      "identifier": "https://github.com/gabrielguimaraessani/phase-rank/tree/v1.1.0",
       "relation": "isSupplementedBy",
       "scheme": "url"
     }
   ],
-  "notes": "Research note, version 1.0.0. English version. License CC-BY-4.0. ORCID 0000-0001-6289-2233. Exploratory results; independent review is pending."
+  "notes": "Research note, version 1.1.0, 29 December 2026. English version. License CC-BY-4.0. ORCID 0000-0001-6289-2233. Exploratory results; independent review is pending. Extends version 1.0.0, DOI 10.5281/zenodo.25728463, which remains unchanged. Concept DOI 10.5281/zenodo.25728462."
 }

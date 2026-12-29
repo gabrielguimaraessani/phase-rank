@@ -2,19 +2,19 @@ cff-version: 1.2.0
 message: "Please cite the accompanying research note when using the note, code or data."
 type: software
 title: "Ordered differences and neural compression"
-version: "1.0.0"
-date-released: 2026-12-28
+version: "1.1.0"
+date-released: 2026-12-29
 authors:
   - family-names: "Guimarães"
     given-names: "Gabriel Magalhães Nunes"
     orcid: "https://orcid.org/0000-0001-6289-2233"
 license: CC-BY-4.0
 repository-code: "https://github.com/gabrielguimaraessani/phase-rank"
-doi: "10.5281/zenodo.25728463"
+doi: "10.5281/zenodo.25728462"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25728463"
-    description: "Version DOI for release v1.0.0 on Zenodo"
+    description: "Previous version DOI for release v1.0.0 on Zenodo (preserved); the version DOI for v1.1.0 is pending"
   - type: doi
     value: "10.5281/zenodo.25728462"
     description: "Concept DOI representing all versions on Zenodo"
@@ -28,7 +28,9 @@ keywords:
   - "ordered difference chains"
   - "identifiability"
   - "approximation error certificates"
-abstract: "A change of variable from ordered rational difference chains turns a rational activation with denominator (1+t^2)^4 into a finite Fourier series. This gives an exact formula for deleting one repeated quadratic factor and, with an adjustable output bias, a two-coordinate score. On a panel of 1,472 rational responses from 20 frozen classifiers, 520 profiles pass the absolute error threshold 0.02 with a fixed bias and 590 with a free constant; with fixed linear maps and independent real inputs, the exact block optimum under a 0.02 budget per output coordinate totals 112 conversions. In an empirical distillation with a rank-16 input map, one shared quartic response cuts parameter storage by 50.58% with no changed test decision, while an unrestricted quartic performs about as well. The archive includes the English note, proofs, interval certificates, code, data and trained models."
+  - "shared inputs"
+  - "restricted domains"
+abstract: "A change of variable from ordered rational difference chains turns a rational activation with denominator (1+t^2)^4 into a finite Fourier series. This gives an exact formula for deleting one repeated quadratic factor and, with an adjustable output bias, a two-coordinate score. On a panel of 1,472 rational responses from 20 frozen classifiers, 520 profiles pass the absolute error threshold 0.02 with a fixed bias and 590 with a free constant; with fixed linear maps and independent real inputs, the exact block optimum under a 0.02 budget per output coordinate totals 112 conversions. In an empirical distillation with a rank-16 input map, one shared quartic response cuts parameter storage by 50.58% with no changed test decision, while an unrestricted quartic performs about as well. The archive includes the English note, proofs, interval certificates, code, data and trained models. Version 1.1.0 adds certificates for shared inputs on a restricted domain. With the original dense maps fixed, all units share one displacement within the closed Euclidean ball of radius 1/16 around each of 1,797 normalized Digits images, without clipping. At a budget of 0.10 per logit, the original independent-coordinate optimum is 412 reductions across 20 models; the separated-interval search certifies 452 reductions and the shared-input search certifies 555. The two restricted counts are feasible counts, not proven optima. For the same selected residuals, separation makes the budget impossible in 17 of 20 models, even after optimizing the constant shift."
 preferred-citation:
   type: unpublished
   authors:
@@ -37,7 +39,28 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0001-6289-2233"
   title: "Ordered differences and neural compression"
   year: 2026
-  version: "1.0.0"
-  notes: "Research note with reproducible experiment."
-  url: "https://doi.org/10.5281/zenodo.25728463"
-  doi: "10.5281/zenodo.25728463"
+  version: "1.1.0"
+  notes: "Research note with reproducible experiment. Concept DOI (all versions): 10.5281/zenodo.25728462. Previous version v1.0.0 DOI: 10.5281/zenodo.25728463."
+  url: "https://doi.org/10.5281/zenodo.25728462"
+  doi: "10.5281/zenodo.25728462"
+references:
+  - type: unpublished
+    authors:
+      - family-names: "Guimarães"
+        given-names: "Gabriel Magalhães Nunes"
+        orcid: "https://orcid.org/0000-0001-6289-2233"
+    title: "Ordered differences and neural compression"
+    year: 2026
+    version: "1.0.0"
+    doi: "10.5281/zenodo.25728463"
+    url: "https://doi.org/10.5281/zenodo.25728463"
+  - type: unpublished
+    authors:
+      - family-names: "Guimarães"
+        given-names: "Gabriel Magalhães Nunes"
+        orcid: "https://orcid.org/0000-0001-6289-2233"
+    title: "Input Rank and Activation Degree in Rational Network Compression"
+    year: 2026
+    version: "1.0.0"
+    doi: "10.5281/zenodo.25727470"
+    url: "https://doi.org/10.5281/zenodo.25727470"

@@ -31,6 +31,22 @@ Here each $g_j$ is strictly proper with the reduced denominator. The update abov
 
 For hidden inputs tied to a common image this argument still gives a **sufficient upper bound**. The matching lower bound is for the larger independent-coordinate domain only. The same proof applies to all pairwise logit differences by using the columns $V_{:,k}-V_{:,l}$. In particular a top-two margin strictly greater than twice a uniform logit bound is sufficient to keep the predicted class at that input. This margin observation makes no assumption about the true label.
 
+## Shared inputs on a restricted domain
+
+The independent-coordinate optimum above provides a reference for a different problem. Fix the original dense bank. For each of the 1,797 normalized Digits images let all units share one displacement in the closed Euclidean ball of radius $1/16$, without clipping. A single subset and a single bias update must work on the union of these balls. In a separated control each argument varies independently in its scalar interval at each center.
+
+For each changed response let $H_j$ be its residual harmonic after bias adjustment. At a center, enclose $H_j(t_j+u)-D_j u$ in an interval $I_j$ for $|u|\leq\epsilon\|a_j\|_2$. For output $k$ and chosen set $S$, combine the intervals $\sum_{j\in S}V_{jk}I_j$ and add the symmetric interval of radius
+
+$$
+\epsilon\left\|\sum_{j\in S} V_{jk} D_j a_j\right\|_2 .
+$$
+
+Apply the output shift once. The norm bounds the shared linear term by Cauchy–Schwarz. This permits cancellations that independent perturbations cannot reproduce.
+
+At budget 0.10 the unrestricted independent optimum totals 412 changes in the original twenty dense models. The separated search certifies 452 changes, and the shared-input search certifies 555. The latter figures are feasible counts. For 17 models, the selected shared-input residuals violate the separated budget even after optimizing the constant shift. The difference of 143 reductions from the independent baseline represents 286 scalar slots, before metadata. No speed gain follows from these counts.
+
+See [shared-inputs/METHODS.md](shared-inputs/METHODS.md) for the interval enclosures, bias vectors and integer checks. Neither restricted count is proved optimal, and these counts do not establish zero error. The comparison uses identical frozen maps within a bank. The unrestricted optimum and the two restricted searches have different feasible domains.
+
 ## Count optimization
 
 For a per-model budget $\tau$, maximize $\sum_j z_j$ under $z_j\in\{0,1\}$ and $\sum_j |V_{jk}|r_j z_j\le\tau$ for every $k$. The arithmetic model is real, including the bias update. No claim about rounding a changed output bias or evaluating kernels follows from this theorem.

@@ -10,3 +10,5 @@ python -B audit.py
 sh build.sh
 python -B time_cpu.py --check --generic
 python -B time_cpu.py --check
+sh shared-inputs/check.sh
+python -B shared-inputs/summary.py

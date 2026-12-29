@@ -17,6 +17,8 @@ c=Canvas(str(P/'phase-rank.pdf'),pagesize=A4)
 c.setTitle('Ordered differences and neural compression')
 c.setAuthor('Gabriel Magalhães Nunes Guimarães')
 c.setCreator('ReportLab PDF Library')
+c.setSubject('Version 1.1.0, 29 December 2026. License CC BY 4.0. Concept DOI 10.5281/zenodo.25728462.')
+c._doc.Catalog.Lang = 'en'
 def txt(x,y,t,sz=10.3,f='reg',col=NAVY,align='left'):
     c.setFillColor(color(col));c.setFont(f,sz)
     if align=='right':c.drawRightString(x,h-y,t)
@@ -34,12 +36,12 @@ def flow(y,t,sz=10.6,x=L,width=W,lead=15.1,col=NAVY,font='reg'):
     return y+lead
 def page(n,k,title):
     txt(L,32,'ORDERED DIFFERENCES     /     '+k,8.5,'bold',TEAL)
-    txt(w-L,32,'RESEARCH NOTE     •     28 DEC 2026',8,'semi',GREY,'right')
+    txt(w-L,32,'RESEARCH NOTE     •     29 DEC 2026',8,'semi',GREY,'right')
     rect(L,42,W,1,'#AAC8CB')
     txt(L,79,title,21,'bold')
     rect(L,794,W,1,'#CADCDD')
-    txt(L,812,'Exploratory results     /     Proofs, interval certificates and code accompany this note',8.3,'semi',GREY)
-    txt(w-L,812,f'{n}    /    5',9,'bold',TEAL,'right')
+    txt(L,812,'v1.1.0     /     CC BY 4.0     /     Exploratory results     /     Proofs and code accompany this note',8.3,'semi',GREY)
+    txt(w-L,812,f'{n}    /    7',9,'bold',TEAL,'right')
 def table(y,rows,widths,sz=9.35,ht=21,highlight=()):
     assert sum(widths)<=W+.1
     for i,row in enumerate(rows):
@@ -72,7 +74,7 @@ def end(y):
 def section(y,s):
     sub(y+13,s);return y+36
 page(1,'01   /   RESULTS','Ordered differences and neural compression')
-txt(L,98,'Gabriel Magalhães Nunes Guimarães     ·     ORCID 0000-0001-6289-2233     ·     Version 1.0.0',9.6,'semi',GREY)
+txt(L,98,'Gabriel Magalhães Nunes Guimarães     ·     ORCID 0000-0001-6289-2233     ·     Version 1.1.0',9.6,'semi',GREY)
 y=par(124,'A change of variable from the ordered-difference drafts turns a rational activation into a finite Fourier series. This leads to an exact formula for deleting one repeated quadratic factor. With an adjustable output bias, the formula becomes a two-coordinate score that also measures worst-case effects at the block output.')
 eq(y+3,'f(t) = P(t) / (1 + t²)⁴,     deg P < 8          →          r = |P(i)| / 128',12.7)
 y=pic(y+53,'overview.png')
@@ -121,7 +123,43 @@ y=flow(y+18,'Display values are rounded. The final column uses 360 held-out imag
 y=par(y+14,'Converting all 590 individually feasible profiles together would permit a worst-case output error around 0.230 in the independent model. The discrepancy is precisely why the output layer must enter the decision. A top-two margin exceeding twice a valid output bound protects the class at that input.')
 box(y+8,'What changes under low rank','Changing the input map changes activation arguments. The exact block theorem fixes both linear maps. The next experiment jointly fits new maps and activation parameters, so its evidence is empirical.')
 end(y+78)
-page(5,'05   /   LOW RANK','Joint fitting and CPU measurements')
+page(5,'05   /   SHARED INPUTS','Reductions on a restricted domain')
+shared_data=pd.read_csv(P/'shared-inputs'/'results'/'checked.csv')
+shared_totals=shared_data.query('rank==0').groupby('budget')[['previous','box','joint','separated_impossible']].sum()
+assert [int(v) for v in shared_totals.loc[0.10]]==[412,452,555,17]
+assert len(shared_data.query('rank==0 and budget==0.10'))==20
+y=par(110,'Keep the original dense input and output maps fixed. Around each of the 1,797 normalized Digits images, take the closed Euclidean ball of radius 1/16, without clipping at pixel boundaries. At a given input, all units receive the same displacement. For each model, one subset of reduced units and one output bias update must work throughout the union of these balls.')
+y=section(y+8,'Bounding the shared perturbation')
+y=par(y,'Each unit receives an affine input with input vector a_j. Let H_j be the residual harmonic of a reduced unit after its initial bias adjustment, and let V_jk be the weight of unit j in logit k. For a real slope D_j and radius epsilon = 1/16, the interval I_j encloses the remainder after subtracting the linear term with slope D_j from the perturbed residual.')
+eq(y+3,'Hⱼ(tⱼ + u) − Dⱼ u   ∈   Iⱼ,        |u| ≤ ε ‖aⱼ‖₂',12)
+y=par(y+52,'For a chosen set S and output k, combine the intervals V_jk I_j over the units in S, reversing endpoints when V_jk is negative. Add a symmetric interval whose radius bounds the combined linear term:')
+eq(y+3,'Lₖ = ε ‖ Σⱼ Vⱼₖ Dⱼ aⱼ ‖₂,        ε = 1/16,        sum over j ∈ S',12)
+y=par(y+52,'This radius follows from the Cauchy-Schwarz inequality. The combined linear terms can cancel when all units share one input, whereas absolute-value bounds discard that cancellation. The verifier intersects this enclosure with the enclosure obtained using zero slopes.')
+y=section(y+8,'One bias update for every center')
+y=par(y,'For each output, take the smallest lower endpoint and the largest upper endpoint over all centers. The midpoint gives one output shift, and half the width of the resulting interval gives the certified error bound. Integer arithmetic accounts for interpolation error and rounding. The bounds concern absolute changes in the ten logits before softmax, evaluated in real arithmetic.')
+y=section(y+8,'Separated control')
+y=par(y,'The separated control allows each unit argument to vary independently within its own scalar interval at each center. The shared-input domain is contained in this larger control domain. Comparing the same selected residuals under both assumptions isolates the effect of sharing the input.')
+box(y+12,'Scope of the certificate','All 1,797 images are centers. The certificate covers their specified neighborhoods, not the entire input cube, and gives no out-of-sample coverage guarantee. See BLOCK.md and shared-inputs/METHODS.md for the construction and integer checks.')
+end(y+82)
+
+page(6,'06   /   SHARED INPUTS','Feasible counts on restricted domains')
+y=par(110,'At a budget of 0.10 per logit, the unrestricted independent optimum totals 412 reductions in the original 20 dense models. The separated search certifies 452 reductions, and the shared-input search certifies 555. The latter two figures are certified feasible counts from heuristic searches. Neither is proved to be a maximum.')
+tab=shared_data.groupby(['rank','budget'])[['previous','box','joint','separated_impossible']].sum()
+rows=[['Input map','Budget','Independent optimum','Separated','Shared','Obstructions']]
+for (rank,budget),r in tab.iterrows():
+    rows.append(['Dense' if rank==0 else 'Rank '+str(rank),f'{budget:.2f}',str(int(r['previous'])),str(int(r['box'])),str(int(r['joint'])),str(int(r['separated_impossible']))+' / 20'])
+y=table(y+4,rows,[66,53,127,75,70,126],9.3,20,(2,))
+y=flow(y+13,'Each row totals 20 models. The independent optimum refers to independently varying real inputs over the whole real line. It remains valid on that domain. The restricted searches have different feasible domains, so their counts do not supersede that optimum.',9.5,lead=13.8,col=GREY)
+y=section(y+3,'What the separated obstructions show')
+y=par(y,'For the dense maps at budget 0.10, the particular residuals selected for shared inputs violate the budget under separated perturbations in 17 of the 20 models. This remains true even after choosing the best constant output shift. The obstruction does not exclude other subsets or other residuals.')
+y=par(y+4,'Within each bank, the comparisons use identical frozen maps. Each rank-reduced bank is compared only with its own reference output, before activation reduction. Its certificate excludes the error introduced by changing the input map itself.')
+y=section(y+3,'A worked model')
+y=par(y,'For base_2_128 at budget 0.10, reducing 55 of 128 units gives a shared-input error below 0.09908. With separated inputs, the same residuals have an error above 0.14460 for every constant shift. Here the separated search finds 40 feasible reductions; the independent maximum is 36.')
+y=section(y+3,'Interpretation and reproduction')
+y=par(y,'Across the dense models, the 143 additional reductions relative to 412 correspond to 286 scalar coefficient slots, before metadata. These counts imply neither a timing improvement nor zero approximation error. The separate dense and rank-reduced model-level results are in shared-inputs/results/checked.csv. From shared-inputs, run sh check.sh to replay the certificates.')
+end(y)
+
+page(7,'07   /   LOW RANK','Joint fitting and CPU measurements')
 y=par(107,'Apply the inverse update F(u,v) = (u + v)/(1 + uv) to the two doubled inputs F(at,at) and F(bt,bt). For a,b positive, set s = a + b and p = ab. Divide the resulting expression by s to normalize its slope. This gives a shared quartic with positive denominator.')
 eq(y+2,'g(t) = 2t(1 + pt²) / (1 + (s² + 2p)t² + p²t⁴),      0 < 4p ≤ s²',12)
 y=par(y+50,'The input weight matrix is replaced by a product of two trainable matrices. We fit output logits of 20 frozen Digits models on 1,077 images. A further 360 select optimization checkpoints. The final 360 measure agreement. A stress test adds uniform pixel noise between −0.10 and 0.10 and clips to [0, 1].')

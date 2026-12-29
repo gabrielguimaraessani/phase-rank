@@ -1,20 +1,23 @@
 # Ordered differences and neural compression
 
-**Gabriel Magalhães Nunes Guimarães** · [ORCID 0000-0001-6289-2233](https://orcid.org/0000-0001-6289-2233) · Research note v1.0.0 · 28 December 2026
+**Gabriel Magalhães Nunes Guimarães** · [ORCID 0000-0001-6289-2233](https://orcid.org/0000-0001-6289-2233) · Research note v1.1.0 · 29 December 2026
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25728463.svg)](https://doi.org/10.5281/zenodo.25728463)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25728462.svg)](https://doi.org/10.5281/zenodo.25728462)
 
-This version (v1.0.0) is archived on Zenodo. Version DOI: [10.5281/zenodo.25728463](https://doi.org/10.5281/zenodo.25728463). Concept DOI (all versions): [10.5281/zenodo.25728462](https://doi.org/10.5281/zenodo.25728462). Zenodo record: https://zenodo.org/records/25728463
+Concept DOI (all versions): [10.5281/zenodo.25728462](https://doi.org/10.5281/zenodo.25728462). Previous version v1.0.0: [10.5281/zenodo.25728463](https://doi.org/10.5281/zenodo.25728463) ([Zenodo record](https://zenodo.org/records/25728463)). The version DOI for v1.1.0 is pending. See [CHANGELOG.md](CHANGELOG.md) for version history.
 
 Repository: [https://github.com/gabrielguimaraessani/phase-rank](https://github.com/gabrielguimaraessani/phase-rank) · License: [CC BY 4.0](LICENSE)
 
-Research note and reproducible experiment, 28 December 2026. Read [phase-rank.pdf](phase-rank.pdf) first. The new evidence supports two different conclusions. The ordered-difference law supplies a tractable coordinate system for one-factor deletion. For joint neural compression, an unrestricted quartic performs about as well as the family derived from that law.
+Research note and reproducible experiment, 29 December 2026. Read [phase-rank.pdf](phase-rank.pdf) first. The new evidence supports two different conclusions. The ordered-difference law supplies a tractable coordinate system for one-factor deletion. For joint neural compression, an unrestricted quartic performs about as well as the family derived from that law.
 
 ## Questions and evidence
 
 1. **What is identifiable?** [phase/PHASE.md](phase/PHASE.md) gives the two rational continuations and the real local ambiguity in the chain model. It then treats a different observation model where the activation family is known. The compact and wider probe ranges must be kept separate.
 2. **Which scalar functions can be reduced?** [phase/analytic.csv](phase/analytic.csv) and [phase/reduced.csv](phase/reduced.csv) provide scores and six numerator coefficients per profile in ascending order. The denominator of a reduced profile is $(1+t^2)^3$. At tolerance 0.02 the feasible and certified32 flags both sum to 520. The real-valued function with stored binary32 coefficients is certified. Roundoff during arithmetic is outside this claim.
 3. **How does the next layer change the answer?** [BLOCK.md](BLOCK.md) proves the optimal cost including a free bias. [results/bias.csv](results/bias.csv) gives the exact rational constants and lower-degree numerators. The scalar tolerance admits 590 profiles with a free constant. [cover/PROOFS.md](cover/PROOFS.md) explains the exact maxima at two logit budgets. The sets in [results/block.json](results/block.json) are zero-based indices of responses to reduce. Suffix 50 denotes budget 1/50 and suffix 10 denotes 1/10. Apply the chosen rows of bias.csv as in BLOCK.md. These are offline certificates in real arithmetic. The maximum count assumes independently varying real inputs and the original linear maps.
+
+**Restricted inputs.** The shared-input supplement fixes the dense maps and allows a common displacement of radius 1/16 around each of 1,797 normalized centers. Read [BLOCK.md](BLOCK.md), then [shared-inputs/METHODS.md](shared-inputs/METHODS.md). Replay from `shared-inputs` with `sh check.sh`.
+
 4. **What works empirically?** [results/summary.csv](results/summary.csv) summarizes 500 fits. [results/time_table.csv](results/time_table.csv) and [results/generic_table.csv](results/generic_table.csv) give CPU ratios for the two implementations. The raw trials, per-model errors and trained weights are included. These fits change the input maps and therefore have no uniform error certificate from the preceding fixed-map theorem.
 
 ## Data and objectives
@@ -63,6 +66,8 @@ python -m pip install -r requirements.txt
 sh check.sh
 ~~~
 
+The root check also runs the [shared-input supplement](shared-inputs/README.md). Version 1.1.0 retains all original v1.0.0 data and numerical results; the supplement reuses the frozen input arrays and keeps the dense and rank-reduced data separate.
+
 The two checks below require only Python and NumPy for the activation calculation. The Jacobian check uses only the Python standard library.
 
 ~~~sh
@@ -84,3 +89,11 @@ The source drafts were supplied by the requester. Relevant passages are *Nine Ob
 - Wang et al., [SVD-LLM](https://proceedings.iclr.cc/paper_files/paper/2025/file/3104e1ab39875cf54fe1eb4473e7c5a1-Paper-Conference.pdf), 2025, on data-aware low-rank compression. Yin et al., [NoRA](https://arxiv.org/abs/2509.13240), 2025, on rational activations and low-rank parameter updates for fine-tuning. Neither paper is being replicated here.
 
 These are precedents, not evidence of priority for the present derivations. No publication recommendation follows from this small benchmark.
+
+## Version history and citation
+
+- **v1.1.0** (29 December 2026): adds the shared-input restricted-domain certificates. The version DOI is pending.
+- **v1.0.0** (28 December 2026): initial release, DOI [10.5281/zenodo.25728463](https://doi.org/10.5281/zenodo.25728463). [GitHub release v1.0.0](https://github.com/gabrielguimaraessani/phase-rank/releases/tag/v1.0.0).
+- **All versions:** concept DOI [10.5281/zenodo.25728462](https://doi.org/10.5281/zenodo.25728462).
+
+Gabriel Magalhães Nunes Guimarães (2026). *Ordered differences and neural compression*, version 1.1.0. See [CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib).
